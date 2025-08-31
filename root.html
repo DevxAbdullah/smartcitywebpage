@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المدن الذكية: رؤية للغد</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F9FA;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 600px;
+            height: 320px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #00A896, #02C39A);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .kpi-number {
+            font-weight: 900;
+            font-size: 4rem;
+            line-height: 1;
+        }
+        .flowchart-step {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 8rem;
+            height: 8rem;
+            border-radius: 50%;
+            background-color: #E0F2F1;
+            color: #00796B;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border: 3px solid #00A896;
+            padding: 0.5rem;
+        }
+        .flowchart-arrow {
+            color: #00A896;
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: none;
+        }
+        @media (min-width: 768px) {
+            .flowchart-arrow {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+        
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-black mb-4 gradient-text">المدن الذكية: رؤية للغد</h1>
+            <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">ملخص مرئي لأبرز النقاشات والأفكار الرئيسية من ورشتنا التي استمرت ليوم واحد حول مستقبل التنمية الحضرية، حيث تلتقي السياسة بالتكنولوجيا.</p>
+        </header>
+
+        <section class="mb-20">
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-2">خارطة طريق الورشة</h2>
+                <p class="text-center text-gray-600 mb-8">صُمم اليوم لتقديم فهم شامل، بدءًا من الاستراتيجية رفيعة المستوى وصولاً إلى التطبيق التقني العميق، بهدف الخروج برؤية موحدة.</p>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8">
+                    <div class="flowchart-step">كلمة ترحيبية</div>
+                    <div class="flowchart-arrow">&larr;</div>
+                    <div class="flowchart-step">مسارات متوازية</div>
+                    <div class="flowchart-arrow">&larr;</div>
+                    <div class="flowchart-step">حلقات نقاش الخبراء</div>
+                    <div class="flowchart-arrow">&larr;</div>
+                    <div class="flowchart-step">تلخيص ومستقبل العمل</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">الركيزتان الأساسيتان للمدينة الذكية</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-8 transform hover:scale-105 transition-transform duration-300">
+                    <h3 class="text-2xl font-bold mb-4 text-[#00A896]">1. الحوكمة والسياسة والاستراتيجية</h3>
+                    <p class="text-gray-600 mb-6">يتطلب بناء الإطار الأساسي للابتكار الحضري رؤية واضحة، وسياسات قوية، وحوكمة تعاونية. ركز هذا المسار على "كيف" و"لماذا" يتم تطبيق المدن الذكية بنجاح.</p>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-center"><span class="text-2xl mr-3">&#128188;</span>شراكات القطاعين العام والخاص</li>
+                        <li class="flex items-center"><span class="text-2xl mr-3">&#128101;</span>خدمات محورها المواطن</li>
+                        <li class="flex items-center"><span class="text-2xl mr-3">&#128272;</span>أمن البيانات وخصوصيتها</li>
+                        <li class="flex items-center"><span class="text-2xl mr-3">&#127757;</span>الاستدامة والمرونة</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-8 transform hover:scale-105 transition-transform duration-300">
+                    <h3 class="text-2xl font-bold mb-4 text-[#00A896]">2. التقنية والتوجهات والاستثمار</h3>
+                    <p class="text-gray-600 mb-6">يعد تسخير التقنيات المتطورة أمرًا بالغ الأهمية لتحويل رؤية المدينة الذكية إلى حقيقة. استكشف هذا المسار التقنيات الأساسية، والتوجهات الناشئة، وبيئة الاستثمار التي تغذي التحول الحضري.</p>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-center"><span class="text-2xl mr-3">&#128736;</span>التقنيات الأساسية (إنترنت الأشياء، الذكاء الاصطناعي، 5G)</li>
+                        <li class="flex items-center"><span class="text-2xl mr-3">&#128187;</span>محاكاة التوأم الرقمي</li>
+                        <li class="flex items-center"><span class="text-2xl mr-3">&#128176;</span>فرص الاستثمار</li>
+                        <li class="flex items-center"><span class="text-2xl mr-3">&#128640;</span>الابتكار القائم على الشركات الناشئة</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-20">
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h3 class="text-xl md:text-2xl font-bold mb-2 text-center">تمويل الابتكار: نماذج تمويل المشاريع</h3>
+                <p class="text-gray-600 mb-6 text-center">تُبنى المدن الذكية الناجحة بشكل كبير على التعاون. وتعتبر شراكات القطاعين العام والخاص النموذج السائد، حيث تجمع بين رؤية القطاع العام ومرونة وتمويل القطاع الخاص.</p>
+                <div class="chart-container">
+                    <canvas id="fundingModelChart"></canvas>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h3 class="text-xl md:text-2xl font-bold mb-2 text-center">أهم أولويات المواطنين للحياة الذكية</h3>
+                <p class="text-gray-600 mb-6 text-center">في نهاية المطاف، يجب أن تخدم المدن الذكية سكانها. وتكون استثمارات السياسة والتقنية أكثر فاعلية عند توافقها مع الاحتياجات والرغبات الأساسية للمجتمع.</p>
+                <div class="chart-container">
+                    <canvas id="citizenPrioritiesChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-20">
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h3 class="text-xl md:text-2xl font-bold mb-2 text-center">معدلات تبني التقنيات الأساسية</h3>
+                <p class="text-gray-600 mb-6 text-center">يتم دعم منظومة المدن الذكية بواسطة مجموعة من التقنيات المترابطة. حيث يشكل إنترنت الأشياء العمود الفقري الحسي، بينما يوفر الذكاء الاصطناعي الذكاء اللازم لتحويل البيانات إلى أفعال.</p>
+                <div class="chart-container">
+                    <canvas id="techAdoptionChart"></canvas>
+                </div>
+            </div>
+             <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h3 class="text-xl md:text-2xl font-bold mb-2 text-center">مجالات الاستثمار الرئيسية في المدن الذكية</h3>
+                <p class="text-gray-600 mb-6 text-center">تتدفق الاستثمارات على القطاعات التي تعد بأكبر تأثير على كفاءة المدن وجودة الحياة. وتتصدر قطاعات النقل الذكي والطاقة القائمة، مما يعكس التركيز على الاستدامة والترابط.</p>
+                <div class="chart-container">
+                    <canvas id="investmentAreasChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <section class="mb-20">
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-[#00A896]">قوة التوأم الرقمي</h3>
+                    <p class="text-gray-600">من التوجهات التقنية الرئيسية "التوأم الرقمي" - وهو نسخة افتراضية في الوقت الفعلي للأصول المادية للمدينة. وهذا يتيح للمخططين محاكاة تأثير التغييرات (مثل مسارات النقل الجديدة أو الاستجابة للطوارئ) في بيئة خالية من المخاطر، مما يحسن القرارات قبل تنفيذها في العالم الحقيقي.</p>
+                </div>
+                <div class="flex items-center justify-center p-4">
+                    <div class="text-center">
+                        <div class="text-6xl mb-2">&#127747;</div>
+                        <div class="font-bold text-lg">المدينة المادية</div>
+                        <div class="text-sm text-gray-500">بيانات في الوقت الفعلي</div>
+                    </div>
+                    <div class="text-4xl font-light text-gray-400 mx-8">&harr;</div>
+                    <div class="text-center">
+                        <div class="text-6xl mb-2">&#128187;</div>
+                        <div class="font-bold text-lg">التوأم الرقمي</div>
+                        <div class="text-sm text-gray-500">محاكاة وتحليل</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="mb-12">
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-2">توقعات مستقبلية: نمو السوق</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">سوق المدن الذكية العالمية مهيأة لنمو هائل، مدفوعًا بزيادة التوسع الحضري، والتقدم التقني، والتركيز المتزايد على التنمية المستدامة. السنوات القادمة تمثل فرصة حاسمة للاستثمار والتخطيط الاستراتيجي.</p>
+                <div class="chart-container h-96 md:h-[500px] max-w-4xl">
+                    <canvas id="marketGrowthChart"></canvas>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="text-center py-8">
+            <p class="text-gray-600">ورشة المدن الذكية | رؤية تعاونية لمستقبل حضري.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const primaryColor = '#00A896';
+        const accentColor1 = '#05668D';
+        const accentColor2 = '#02C39A';
+        const accentColor3 = '#F0F3BD';
+        const textColor = '#374151';
+
+        const wrapLabel = (label, maxWidth = 16) => {
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + ' ' + word).trim().length > maxWidth) {
+                    lines.push(currentLine.trim());
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            });
+            if (currentLine) {
+                lines.push(currentLine.trim());
+            }
+            return lines.length > 1 ? lines : label;
+        };
+        
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            } else {
+                return label;
+            }
+        };
+
+        const defaultChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        color: textColor,
+                        font: {
+                            family: "'Inter', sans-serif"
+                        }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    },
+                    backgroundColor: '#ffffff',
+                    titleColor: '#333333',
+                    bodyColor: '#666666',
+                    borderColor: '#dddddd',
+                    borderWidth: 1,
+                    padding: 10,
+                    displayColors: false,
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        color: '#E5E7EB'
+                    },
+                    ticks: {
+                        color: textColor,
+                        font: { family: "'Inter', sans-serif" }
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    },
+                    ticks: {
+                        color: textColor,
+                        font: { family: "'Inter', sans-serif" }
+                    }
+                }
+            }
+        };
+
+        const fundingModelCtx = document.getElementById('fundingModelChart').getContext('2d');
+        const fundingModelData = {
+            labels: ['شراكات القطاعين العام والخاص', 'تمويل عام بالكامل', 'تمويل خاص بالكامل'].map(l => wrapLabel(l)),
+            datasets: [{
+                data: [65, 25, 10],
+                backgroundColor: [primaryColor, accentColor1, accentColor2],
+                borderColor: '#F8F9FA',
+                borderWidth: 4,
+                hoverOffset: 4
+            }]
+        };
+        new Chart(fundingModelCtx, {
+            type: 'doughnut',
+            data: fundingModelData,
+            options: {
+                ...defaultChartOptions,
+                cutout: '70%',
+                scales: { x: { display: false }, y: { display: false } }
+            }
+        });
+
+        const citizenPrioritiesCtx = document.getElementById('citizenPrioritiesChart').getContext('2d');
+        const citizenPrioritiesData = {
+            labels: ['السلامة العامة', 'النقل الفعال', 'الرعاية الصحية', 'بيئة نظيفة', 'التواصل الرقمي'],
+            datasets: [{
+                label: 'درجة الأهمية (%)',
+                data: [92, 88, 85, 78, 70],
+                backgroundColor: primaryColor,
+                borderColor: accentColor1,
+                borderWidth: 2,
+                borderRadius: 5
+            }]
+        };
+        new Chart(citizenPrioritiesCtx, {
+            type: 'bar',
+            data: citizenPrioritiesData,
+            options: {
+                ...defaultChartOptions,
+                indexAxis: 'y',
+                plugins: { ...defaultChartOptions.plugins, legend: { display: false } }
+            }
+        });
+
+        const techAdoptionCtx = document.getElementById('techAdoptionChart').getContext('2d');
+        const techAdoptionData = {
+            labels: ['شبكات إنترنت الأشياء', 'الذكاء الاصطناعي', 'اتصال 5G', 'التوائم الرقمية', 'سلاسل الكتل'].map(l => wrapLabel(l)),
+            datasets: [{
+                label: 'معدل التبني (%)',
+                data: [95, 85, 75, 60, 45],
+                backgroundColor: [primaryColor, accentColor1, accentColor2, '#F0F3BD', '#FF5E5B'],
+            }]
+        };
+        new Chart(techAdoptionCtx, {
+            type: 'bar',
+            data: techAdoptionData,
+            options: {
+                ...defaultChartOptions,
+                plugins: { ...defaultChartOptions.plugins, legend: { display: false } }
+            }
+        });
+        
+        const investmentAreasCtx = document.getElementById('investmentAreasChart').getContext('2d');
+        const investmentAreasData = {
+            datasets: [{
+                label: 'النقل الذكي',
+                data: [{ x: 10, y: 15, r: 35 }],
+                backgroundColor: primaryColor
+            }, {
+                label: 'المباني الذكية والطاقة',
+                data: [{ x: 18, y: 20, r: 30 }],
+                backgroundColor: accentColor1
+            }, {
+                label: 'الحوكمة الذكية',
+                data: [{ x: 8, y: 25, r: 20 }],
+                backgroundColor: accentColor2
+            }, {
+                label: 'الرعاية الصحية الذكية',
+                data: [{ x: 15, y: 10, r: 18 }],
+                backgroundColor: '#FF5E5B'
+            }]
+        };
+        new Chart(investmentAreasCtx, {
+            type: 'bubble',
+            data: investmentAreasData,
+            options: {
+                ...defaultChartOptions,
+                 scales: {
+                    x: { display: false },
+                    y: { display: false }
+                }
+            }
+        });
+
+
+        const marketGrowthCtx = document.getElementById('marketGrowthChart').getContext('2d');
+        const marketGrowthData = {
+            labels: ['2025', '2026', '2027', '2028', '2029', '2030'],
+            datasets: [{
+                label: 'السوق العالمي للمدن الذكية (بالمليار دولار)',
+                data: [420, 510, 630, 780, 980, 1250],
+                fill: true,
+                backgroundColor: 'rgba(0, 168, 150, 0.2)',
+                borderColor: primaryColor,
+                tension: 0.4
+            }]
+        };
+        new Chart(marketGrowthCtx, {
+            type: 'line',
+            data: marketGrowthData,
+            options: {
+                 ...defaultChartOptions,
+                 plugins: { ...defaultChartOptions.plugins, legend: { display: true } }
+            }
+        });
+
+    </script>
+</body>
+</html>
